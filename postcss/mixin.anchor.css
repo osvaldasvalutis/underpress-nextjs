@@ -1,0 +1,29 @@
+/* stylelint-disable nesting-selector-no-missing-scoping-root */
+
+@define-mixin anchor-highlight {
+  background-image: linear-gradient(
+    to right,
+    var(--color-yellow) 0%,
+    var(--color-yellow) 100%
+  );
+  background-repeat: repeat-x;
+  background-position: 0 80%;
+  background-size: 100% emify(5);
+}
+
+@define-mixin anchor {
+  @mixin anchor-highlight;
+
+  transition: 0.2s var(--easing-default);
+  transition-property: background-size, background-position;
+
+  &:hover,
+  &:focus {
+    background-size: 100% emify(8);
+    background-position: 0 100%;
+  }
+
+  &:active {
+    opacity: 0.5;
+  }
+}

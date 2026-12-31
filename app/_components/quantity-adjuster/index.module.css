@@ -1,0 +1,36 @@
+.container {
+  height: emify(40);
+  display: flex;
+
+  input {
+    width: emify(50);
+    text-align: center;
+    background-color: var(--color-grey-lightest);
+  }
+
+  button {
+    width: emify(36);
+    height: emify(36);
+    padding: emify(11);
+    color: var(--color-grey);
+
+    &:hover {
+      color: var(--color-black);
+    }
+
+    &:active {
+      opacity: 0.6;
+    }
+
+    &[disabled] {
+      cursor: default;
+      color: var(--color-grey-light);
+    }
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}

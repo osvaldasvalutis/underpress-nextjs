@@ -1,0 +1,7 @@
+.description {
+  @mixin vhidden;
+}
+
+.grid {
+  margin-top: emify(40);
+}

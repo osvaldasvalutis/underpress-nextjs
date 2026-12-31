@@ -1,0 +1,31 @@
+:root {
+  --color-white: #fff;
+  --color-black: #222;
+  --color-grey: #666;
+  --color-grey-light: #aaa;
+  --color-grey-lighter: #e6e6e6;
+  --color-grey-lightest: #f2f2f2;
+  --color-yellow: #fffd00;
+  --color-yellow-lighter: #f8f2cb;
+  --color-yellow-lightest: #fcfaee;
+  --color-brown: #494737;
+  --color-red: #bc5a40;
+  --color-red-light: #ffc5a5;
+  --color-red-lightest: #fbebde;
+  --ff-primary: "museo-sans", "Trebuchet MS", "Arial", sans-serif;
+  --fw-normal: 300;
+  --fw-semibold: 500;
+  --fw-bold: 700;
+  --container-xxnarrow: remify(640);
+  --container-xnarrow: remify(800);
+  --container-narrow: remify(1024);
+  --container-default: remify(1280);
+  --container-wide: remify(1440);
+  --container-gutter: remify(20);
+  --easing-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --easing-default: var(--easing-out-cubic);
+  --zi-header-mobile-active: 8000;
+  --zi-shop-categories-toggle: 7001;
+  --zi-shop-categories: 7000;
+  --zi-cart-button: 5000;
+}

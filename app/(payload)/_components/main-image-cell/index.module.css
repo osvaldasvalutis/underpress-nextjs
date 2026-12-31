@@ -1,0 +1,6 @@
+.image {
+  display: block;
+  width: emify(56);
+  height: emify(56);
+  object-fit: cover;
+}

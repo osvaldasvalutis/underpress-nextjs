@@ -1,0 +1,15 @@
+.container {
+  @mixin container var(--container-wide);
+
+  padding-top: emify(60);
+  padding-bottom: emify(60);
+  display: grid;
+  grid-template-columns: clamp(emify(240), 20%, emify(360)) auto;
+  gap: emify(60);
+
+  @media (--medium-down) {
+    padding-top: 0;
+    padding-bottom: 0;
+    grid-template-columns: 1fr;
+  }
+}

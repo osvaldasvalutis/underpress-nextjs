@@ -1,0 +1,56 @@
+.carousel {
+  margin-top: emify(60);
+
+  @media (--small-down) {
+    margin-top: emify(20);
+  }
+}
+
+.text {
+  @mixin container var(--container-narrow);
+
+  margin-top: emify(-40);
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+
+  @media (--small-down) {
+    margin-top: emify(20);
+    display: block;
+  }
+
+  aside {
+    margin-top: emify(80);
+    flex-basis: 36%;
+    align-self: flex-end;
+    text-transform: lowercase;
+
+    @media (--small-down) {
+      margin-top: emify(40);
+      text-align: right;
+    }
+
+    p {
+      @mixin typo-h3;
+    }
+
+    a {
+      @mixin anchor;
+    }
+  }
+}
+
+.main {
+  padding: emify(50 40);
+  flex-basis: 48%;
+  background-color: var(--color-grey-lightest);
+
+  @media (--small-down) {
+    padding: emify(30 20);
+  }
+}
+
+.date {
+  @mixin vhidden;
+}

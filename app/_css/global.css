@@ -1,0 +1,57 @@
+@import "./reset.css";
+@import "./fonts.css";
+@import "./vars.css";
+
+* {
+  /* https://hugogiraudel.com/2020/05/18/using-calc-to-figure-out-optimal-line-height/ */
+  line-height: calc(2px + 2.3ex + 2px);
+}
+
+*:focus:not(:focus-visible, [data-outline="true"]) {
+  outline: none;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-padding-top: emify(30);
+  font-family: var(--ff-primary);
+  font-weight: var(--fw-normal);
+  font-size: 100%;
+  color: var(--color-black);
+  background-color: var(--color-white);
+
+  @media (--large-down) {
+    font-size: 87.5%;
+  }
+}
+
+/* a panel is open over the page */
+html:has([data-scroll-lock="true"]) {
+  overflow: hidden;
+}
+
+strong {
+  font-weight: var(--fw-bold);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-y {
+  from {
+    transform: translateY(remify(20));
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: scale(1.05);
+  }
+}

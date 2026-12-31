@@ -1,0 +1,62 @@
+.container {
+  h1 {
+    @mixin typo-h1;
+  }
+
+  h2 {
+    @mixin typo-h2;
+  }
+
+  h3 {
+    @mixin typo-h3;
+  }
+
+  p {
+    font-size: emify(20);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  a {
+    @mixin anchor;
+  }
+
+  ul {
+    list-style-type: circle;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  li {
+    margin-left: emify(30);
+    font-size: emify(20);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    li {
+      font-size: remify(20);
+    }
+  }
+
+  blockquote {
+    padding-left: 1.3em;
+    font-style: italic;
+    border-left: 2px solid;
+  }
+
+  hr {
+    height: 2px;
+    background-color: rgb(0 0 0 / 10%);
+  }
+
+  > * + * {
+    margin-top: remify(20);
+  }
+
+  > * + :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: remify(40);
+  }
+}

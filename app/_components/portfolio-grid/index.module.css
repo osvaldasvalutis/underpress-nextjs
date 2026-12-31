@@ -1,0 +1,147 @@
+.container {
+  @mixin container var(--container-wide);
+
+  display: flex;
+  flex-wrap: wrap;
+
+  > div {
+    @media (--small-down) {
+      flex-basis: 80%;
+
+      &:nth-child(odd) {
+        margin-left: 20%;
+      }
+
+      &:not(:last-child) {
+        margin-bottom: emify(40);
+      }
+    }
+
+    @media (--small-up) {
+      padding: emify(20);
+      flex-basis: 33.333%;
+
+      &:nth-child(10n + 1) {
+        margin-top: 20%;
+      }
+
+      &:nth-child(10n + 2) {
+        margin-left: -5%;
+      }
+
+      &:nth-child(10n + 3) {
+        margin-top: 5%;
+
+        .card {
+          width: 90%;
+          margin-left: 5%;
+        }
+      }
+
+      &:nth-child(10n + 4) {
+        margin-top: -15%;
+        flex-basis: 100%;
+
+        .card {
+          width: 37%;
+          margin-left: 40%;
+        }
+      }
+
+      &:nth-child(10n + 5) {
+        margin-top: -15%;
+
+        .card {
+          width: 90%;
+          margin-left: 5%;
+        }
+      }
+
+      &:nth-child(10n + 6) {
+        .card {
+          width: 80%;
+        }
+      }
+
+      &:nth-child(10n + 7) {
+        margin-top: 10%;
+        margin-left: -5%;
+      }
+
+      &:nth-child(10n + 8) {
+        margin-top: 30%;
+      }
+
+      &:nth-child(10n + 9) {
+        margin-top: -10%;
+      }
+
+      &:nth-child(10n + 10) {
+        margin-top: 10%;
+
+        .card {
+          width: 80%;
+          margin-left: 20%;
+        }
+      }
+    }
+
+    &:nth-child(4n + 1) {
+      img {
+        clip-path: polygon(0 0, 97% 4%, 100% 90%, 0% 100%);
+      }
+    }
+
+    &:nth-child(4n + 2) {
+      img {
+        clip-path: polygon(0 3%, 97% 0%, 100% 100%, 0% 96%);
+      }
+    }
+
+    &:nth-child(4n + 3) {
+      img {
+        clip-path: polygon(0 0, 100% 3%, 100% 100%, 8% 89%);
+      }
+    }
+
+    &:nth-child(4n + 4) {
+      img {
+        clip-path: polygon(0 2%, 100% 0, 96% 89%, 0 100%);
+      }
+    }
+  }
+}
+
+.card {
+  a {
+    display: block;
+
+    &:hover,
+    &:focus {
+      h2 span {
+        @mixin anchor-highlight;
+      }
+    }
+
+    &:active img {
+      opacity: 0.8;
+    }
+  }
+
+  h2 {
+    width: 80%;
+    margin-bottom: emify(10);
+    display: block;
+    font-weight: var(--fw-semibold);
+    font-size: emify(20);
+  }
+
+  img {
+    transition: clip-path 0.4s var(--easing-default);
+  }
+}
+
+/* over the grid's shapes above */
+.container .card a:is(:hover, :focus) img {
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 0% 100%);
+}

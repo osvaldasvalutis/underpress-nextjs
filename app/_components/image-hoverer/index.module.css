@@ -1,0 +1,16 @@
+.container {
+  position: relative;
+
+  .other {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    opacity: 0;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+}

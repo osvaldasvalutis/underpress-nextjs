@@ -1,0 +1,56 @@
+@define-mixin typo-h1 {
+  font-size: emify(60);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+
+  @media (--small-down) {
+    font-size: emify(40);
+  }
+}
+
+@define-mixin typo-h2 {
+  font-weight: var(--fw-bold);
+  font-size: emify(40);
+  line-height: 1;
+  letter-spacing: -0.033em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+
+  @media (--small-down) {
+    font-size: emify(30);
+  }
+}
+
+@define-mixin typo-h3 {
+  font-weight: var(--fw-bold);
+  font-size: emify(30);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+
+  @media (--small-down) {
+    font-size: emify(22);
+  }
+}
+
+@define-mixin typo-h4 {
+  font-weight: var(--fw-bold);
+  font-size: emify(22);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+
+  @media (--small-down) {
+    font-size: emify(20);
+  }
+}
+
+@define-mixin typo-label {
+  display: block;
+  font-weight: var(--fw-semibold);
+  font-size: emify(18);
+  letter-spacing: emify(2);
+  text-transform: uppercase;
+  color: var(--color-grey);
+}

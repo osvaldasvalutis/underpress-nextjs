@@ -1,0 +1,47 @@
+.options {
+  display: flex;
+  gap: emify(2);
+
+  label {
+    width: 100%;
+    display: flex;
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    @mixin vhidden;
+  }
+
+  span {
+    width: 100%;
+    padding: emify(20);
+    display: block;
+    text-align: center;
+    font-weight: var(--fw-semibold);
+    border-bottom: 2px solid var(--color-grey-lighter);
+    background-color: var(--color-grey-lightest);
+  }
+
+  small {
+    padding: emify(6 10);
+    position: absolute;
+    /* over the next option */
+    z-index: 1;
+    top: 0;
+    right: emify(-10);
+    transform: translateY(-50%) rotate(6deg);
+    font-size: emify(12);
+    background-color: var(--color-red-light);
+  }
+
+  input:checked + span {
+    background-color: var(--color-yellow);
+    border-bottom-color: var(--color-grey-light);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,33 @@
+.button {
+  padding: 0.8em 1.4em;
+  display: inline-block;
+  font-weight: var(--fw-bold);
+  color: var(--color-black);
+  background-color: var(--color-yellow);
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    opacity: 0.6;
+  }
+
+  &[disabled] {
+    background-color: var(--color-grey-light);
+  }
+
+  &.is-size-large {
+    font-size: remify(18);
+  }
+
+  &.is-size-small {
+    font-size: remify(14);
+  }
+
+  &.is-block {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+}

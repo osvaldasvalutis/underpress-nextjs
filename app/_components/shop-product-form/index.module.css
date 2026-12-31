@@ -1,0 +1,30 @@
+.info {
+  position: relative;
+
+  &.is-nudged {
+    animation: nudge 0.5s var(--easing-default) 3;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: emify(-16) emify(-20) 0;
+      background-color: var(--color-yellow-lightest);
+    }
+  }
+
+  > h2 {
+    margin-bottom: emify(16);
+  }
+
+  &.is-alerted > h2 {
+    font-weight: var(--fw-bold);
+    color: var(--color-red);
+  }
+}
+
+.cart {
+  display: flex;
+  gap: emify(20);
+  align-items: center;
+}

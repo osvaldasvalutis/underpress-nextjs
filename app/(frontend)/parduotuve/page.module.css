@@ -1,0 +1,7 @@
+.categories {
+  margin-top: emify(18);
+
+  > * + * {
+    margin-top: emify(60);
+  }
+}

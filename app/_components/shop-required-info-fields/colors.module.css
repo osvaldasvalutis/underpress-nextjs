@@ -1,0 +1,90 @@
+.title {
+  margin-bottom: emify(12);
+  font-weight: var(--fw-bold);
+  font-size: emify(13);
+  text-transform: uppercase;
+}
+
+.paper {
+  margin-top: emify(18);
+}
+
+.subtitle {
+  margin-bottom: emify(12);
+  font-weight: var(--fw-semibold);
+  font-size: emify(13);
+  text-transform: uppercase;
+}
+
+.papers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: emify(10);
+
+  label {
+    flex-shrink: 0;
+    display: block;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-within {
+      z-index: 2;
+    }
+  }
+
+  input {
+    @mixin vhidden;
+  }
+
+  i {
+    width: emify(30);
+    height: emify(30);
+    display: block;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    outline-offset: 2px;
+
+    &.is-white {
+      border-color: var(--color-grey-lighter);
+    }
+  }
+
+  input:checked + i {
+    outline: 2px solid var(--color-black);
+  }
+
+  input:focus-visible + i {
+    outline: 2px dashed var(--color-grey);
+  }
+
+  /* the color's name, over it */
+  span {
+    margin-bottom: emify(6);
+    padding: emify(6 8);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    font-size: emify(14);
+    text-align: center;
+    text-transform: lowercase;
+    line-height: 1.2;
+    color: var(--color-white);
+    background-color: var(--color-brown);
+  }
+
+  label:hover span,
+  input:focus-visible ~ span {
+    opacity: 1;
+  }
+}
+
+.hint {
+  margin-top: emify(16);
+  font-size: emify(14);
+  color: var(--color-red);
+}

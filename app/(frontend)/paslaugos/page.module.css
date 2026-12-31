@@ -1,0 +1,105 @@
+.primary {
+  @mixin container;
+
+  display: flex;
+
+  @media (--small-down) {
+    display: block;
+  }
+
+  li {
+    margin: 0 -3%;
+    flex-grow: 1;
+    text-align: center;
+    text-transform: lowercase;
+
+    @media (--small-down) {
+      margin: 0 -16%;
+
+      &:not(:last-child) {
+        margin-bottom: emify(20);
+      }
+    }
+  }
+
+  img {
+    /* as wide as the item, whose width comes from its title */
+    width: 0;
+    min-width: 100%;
+    height: emify(360);
+    margin-bottom: emify(20);
+    display: block;
+    object-fit: cover;
+    clip-path: polygon(22% 14%, 83% 0, 100% 95%, 0 100%, 19% 53%);
+    transition: clip-path 0.4s var(--easing-default);
+
+    @media (--small-down) {
+      margin-bottom: emify(10);
+    }
+  }
+
+  a {
+    display: block;
+
+    &:hover,
+    &:focus {
+      b {
+        @mixin anchor-highlight;
+      }
+
+      img {
+        clip-path: polygon(10% 7%, 90% 2%, 100% 90%, 0 100%, 19% 40%);
+      }
+    }
+
+    &:active img {
+      opacity: 0.8;
+    }
+  }
+
+  li:first-child {
+    @media (--small-up) {
+      text-align: right;
+    }
+
+    img {
+      clip-path: polygon(19% 0, 100% 46%, 76% 100%, 0 84%);
+    }
+
+    a:hover img,
+    a:focus img {
+      clip-path: polygon(5% 0, 100% 20%, 76% 90%, 0 92%);
+    }
+  }
+
+  li:last-child {
+    @media (--small-up) {
+      text-align: left;
+    }
+
+    img {
+      clip-path: polygon(10% 10%, 100% 14%, 69% 100%, 20% 80%);
+    }
+
+    a:hover img,
+    a:focus img {
+      clip-path: polygon(5% 5%, 90% 10%, 80% 92%, 20% 90%);
+    }
+  }
+
+  h2 {
+    @mixin typo-h2;
+
+    display: flex;
+    justify-content: center;
+
+    span,
+    b {
+      line-height: 1;
+    }
+  }
+}
+
+.secondary {
+  margin-top: emify(80);
+}

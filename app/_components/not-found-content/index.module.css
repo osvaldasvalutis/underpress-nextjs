@@ -1,0 +1,9 @@
+.container {
+  @mixin container var(--container-xnarrow);
+
+  margin-top: emify(40);
+
+  > * {
+    max-width: emify(580);
+  }
+}

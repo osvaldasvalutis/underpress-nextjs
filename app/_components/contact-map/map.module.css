@@ -1,0 +1,33 @@
+.container {
+  width: 100%;
+  height: 100%;
+
+  :global(.maplibregl-map) {
+    font: unset;
+  }
+
+  :global(.maplibregl-ctrl-group) {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  :global(.maplibregl-ctrl-attrib-inner) {
+    font-size: emify(12);
+  }
+}
+
+.marker {
+  width: emify(40);
+  height: emify(40);
+  pointer-events: none;
+  background-color: var(--color-yellow);
+  border: 1px solid color-opacity(var(--color-black), 0.2);
+  border-radius: emify(3);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    padding: 15%;
+    display: block;
+  }
+}
