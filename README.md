@@ -23,4 +23,5 @@ Posts marked as hidden in `/admin` aren't shown anywhere.
 
 ## TODO
 
+- **When launching the site, let search engines in:** delete `headers()` from `next.config.mjs` and deploy. Until then every response has `X-Robots-Tag: noindex`, which keeps the whole site out of Google. Afterwards `curl -sI https://www.underpress.lt/ | grep -i x-robots-tag` should print nothing.
 - Service pages still show few Instagram photos, because very few posts have a service hashtag such as #ukvietimai. You can add them in /admin.
