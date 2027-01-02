@@ -12,7 +12,7 @@
   --color-red: #bc5a40;
   --color-red-light: #ffc5a5;
   --color-red-lightest: #fbebde;
-  --ff-primary: "museo-sans", "Trebuchet MS", "Arial", sans-serif;
+  --ff-primary: var(--font-figtree), "Trebuchet MS", "Arial", sans-serif;
   --fw-normal: 300;
   --fw-semibold: 500;
   --fw-bold: 700;

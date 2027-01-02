@@ -1,12 +1,21 @@
+import { Figtree } from "next/font/google"
 import Script from "next/script"
 
 import "@/app/_css/global.css"
 
 const GA_ID = "G-852HY52HNT"
 
+const figtree = Figtree({
+  variable: "--font-figtree",
+  weight: ["300", "500", "700"],
+  // the Lithuanian letters are in `latin-ext`
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+})
+
 export default function Document({ children }) {
   return (
-    <html lang="lt">
+    <html lang="lt" className={figtree.variable}>
       <body>
         {children}
 
