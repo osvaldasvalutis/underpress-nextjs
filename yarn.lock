@@ -3583,6 +3583,11 @@ boolbase@^1.0.0:
   resolved "https://registry.yarnpkg.com/boolbase/-/boolbase-1.0.0.tgz#68dff5fbe60c51eb37725ea9e3ed310dcc1e776e"
   integrity sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==
 
+botid@^1.5.17:
+  version "1.5.17"
+  resolved "https://registry.yarnpkg.com/botid/-/botid-1.5.17.tgz#d0db8c6182c7b88132b74e83ff9a2f275d0e8dff"
+  integrity sha512-XvSYmBfGeXMTAeExtSjypT+K1pE2WPyqaJ8U4XsuXfhGwt9YT0xbbuvWYO8JUkB8VVyKkhNFzxxXpJfIuYlDKA==
+
 bowser@^2.15.0:
   version "2.15.1"
   resolved "https://registry.yarnpkg.com/bowser/-/bowser-2.15.1.tgz#49e2360a63ff006183c95d844bcaa42198a19f47"

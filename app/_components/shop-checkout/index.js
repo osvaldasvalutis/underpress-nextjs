@@ -77,6 +77,7 @@ export default function ShopCheckout({ terminals }) {
       shipping: null,
       payment: null,
       terms: false,
+      website: "",
     },
   })
   const [hasInvoice, shipping, payment] = useWatch({
@@ -126,6 +127,7 @@ export default function ShopCheckout({ terminals }) {
       },
       payment: { method: values.payment },
       terms: values.terms,
+      website: values.website,
     })
 
     if (redirectUrl?.startsWith("/")) {
@@ -177,6 +179,16 @@ export default function ShopCheckout({ terminals }) {
         onSubmit={handleSubmit(submit)}
         noValidate={true}
       >
+        {/* a trap: people don't see it, and the order is refused if it's filled in */}
+        <input
+          type="text"
+          className={style.trap}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          {...register("website")}
+        />
+
         <div className={style.cols}>
           <FormField
             label="Vardas"

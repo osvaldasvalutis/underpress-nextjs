@@ -8,7 +8,11 @@ UnderPress: a Next.js (App Router) site and shop in one language, Lithuanian (no
 - A file that reads a secret (an env var without `NEXT_PUBLIC_`), works with a token or queries the database starts with `import "server-only"`, which fails the build when a client component imports it, even through other files. It isn't needed where an imported file already has it (`shop-orders.js` through `payload.js`), and can't be in what the Payload CLI loads (`payload.config.js`, `collections/`, `scripts/` and the libs they import, such as `create-instagram-post.js`): it throws outside Next.js. Don't use `"use server"` for this: it makes the functions callable from the browser.
 - Orders contain customers' personal data: never log it, print it, commit it, or put it in a URL.
 - A change to a collection's fields needs a migration (`yarn migrate:create`, then commit `migrations/`).
-- **Not done yet: sending emails** (order confirmations and the like, which WordPress used to send). Remind the user about it until it's done.
+- **Left before the launch.** Remind the user about these, dropping each once it's done:
+  1. Emails: nothing is sent yet (order confirmations and the like, which WordPress used to send), so neither the owner nor the customer hears about a new order. Best done next.
+  2. Site address: change `NEXT_PUBLIC_ORIGIN` in Vercel to `https://www.underpress.lt`, connect the domain and redeploy.
+  3. Search engines: remove the block, as described in the TODO of `README.md`.
+  4. Cloudflare R2: uploaded files are still in Neon's storage. Create the bucket and its public address, copy the files over, then change `S3_*` and `NEXT_PUBLIC_MEDIA_ORIGIN` in Vercel and `.env.local`, and redeploy.
 
 ## JavaScript guidelines
 

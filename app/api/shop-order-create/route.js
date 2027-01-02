@@ -1,9 +1,32 @@
+import { checkBotId } from "botid/server"
+
 import { createEverypayPayment } from "@/app/_lib/everypay"
 import { createShopOrder, ShopOrdersError } from "@/app/_lib/shop-orders"
 
+async function isBot(input) {
+  // people don't see this field, so only bots fill it in
+  if (input?.website) return true
+
+  try {
+    return (await checkBotId()).isBot
+  } catch (error) {
+    // it only works on Vercel, and an outage there mustn't cost real orders.
+    // Visitors can't cause this
+    console.error("Order create, bot check:", error.message)
+    return false
+  }
+}
+
 export async function POST(request) {
   try {
-    const order = await createShopOrder(await request.json())
+    const input = await request.json()
+
+    if (await isBot(input)) {
+      console.warn("Order create: bot")
+      return Response.json({ error: "Access denied" }, { status: 403 })
+    }
+
+    const order = await createShopOrder(input)
     const { id, total, buyer, payment } = order
 
     const redirectUrl =

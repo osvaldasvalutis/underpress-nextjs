@@ -35,6 +35,7 @@
     "@payloadcms/storage-s3": "3.97.0",
     "@payloadcms/ui": "3.97.0",
     "@pierreburel/rem": "^2.0.0",
+    "botid": "^1.5.17",
     "clsx": "^2.1.1",
     "fuse.js": "^7.5.0",
     "graphql": "^16.8.1",

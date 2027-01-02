@@ -77,7 +77,29 @@ test("creates the order and goes to its page", async () => {
     shipping: { method: "pickup" },
     payment: { method: "bank" },
     terms: true,
+    website: "",
   })
+})
+
+test("hides the trap for bots from people and sends what’s in it", async () => {
+  const fetch = vi.fn(async () => Response.json({}, { status: 403 }))
+  vi.stubGlobal("fetch", fetch)
+  addShopCartItem(item)
+  const { container } = render(<ShopCheckout terminals={[]} />)
+  fill()
+
+  const trap = container.querySelector("[name=website]")
+  expect(screen.getAllByRole("textbox")).not.toContain(trap)
+  expect(trap.tabIndex).toBe(-1)
+
+  fireEvent.change(trap, { target: { value: "https://spam.test" } })
+  submit()
+
+  expect((await screen.findByRole("alert")).textContent).toContain("nepavyko")
+  expect(JSON.parse(fetch.mock.calls[0][1].body).website).toBe(
+    "https://spam.test"
+  )
+  expect(push).not.toHaveBeenCalled()
 })
 
 test("tells that paying online is coming soon and lets no order be made", () => {
