@@ -2,7 +2,7 @@ import { after } from "next/server"
 
 import { patternEmail, patternPhone } from "./patterns.js"
 import { getPayloadInstance } from "./payload.js"
-import { sendShopOrderEmail } from "./shop-order-email.js"
+import { sendShopOrderEmails } from "./shop-order-email.js"
 import { shopPayments } from "./shop-payments.js"
 import { getPostLtTerminals } from "./post-lt.js"
 import { getShopProducts } from "./shop.js"
@@ -184,7 +184,7 @@ export async function createShopOrder(input) {
   })
 
   // the other payments' buyers get it once they've paid
-  if (payment.method === "bank") after(() => sendShopOrderEmail(order))
+  if (payment.method === "bank") after(() => sendShopOrderEmails(order))
 
   return order
 }
@@ -224,5 +224,5 @@ export async function markShopOrderPaid({
     },
   })
 
-  after(() => sendShopOrderEmail(paidOrder))
+  after(() => sendShopOrderEmails(paidOrder))
 }

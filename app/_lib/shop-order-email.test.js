@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from "vitest"
 
-import { sendShopOrderEmail } from "@/app/_lib/shop-order-email"
+import { sendShopOrderEmails } from "@/app/_lib/shop-order-email"
 
 vi.mock("@/app/_lib/shop", () => ({
   SHOP_PATH: "/parduotuve",
@@ -23,7 +23,12 @@ vi.mock("@/app/_lib/shop", () => ({
 const order = {
   id: 3000,
   total: 20.5,
-  buyer: { firstName: "Vardenė", lastName: "Pavardenė", email: "a@b.test" },
+  buyer: {
+    firstName: "Vardenė",
+    lastName: "Pavardenė",
+    email: "a@b.test",
+    phone: "+37060000000",
+  },
   payment: { method: "bank" },
   shipping: {
     method: "postLtTerminal",
@@ -44,7 +49,10 @@ const order = {
   ],
 }
 const fetch = vi.fn()
-const getSent = (call = 0) => JSON.parse(fetch.mock.calls[call][1].body)
+const getAllSent = () =>
+  fetch.mock.calls.map(([, { body }]) => JSON.parse(body))
+const getToBuyer = () => getAllSent().find(({ templateId }) => templateId)
+const getNotice = () => getAllSent().find(({ templateId }) => !templateId)
 
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_ORIGIN", "https://a.test")
@@ -55,9 +63,9 @@ beforeEach(() => {
 })
 
 test("sends the buyer what the template shows", async () => {
-  await sendShopOrderEmail(order)
+  await sendShopOrderEmails(order)
 
-  expect(getSent()).toMatchObject({
+  expect(getToBuyer()).toMatchObject({
     templateId: 1,
     to: [{ email: "a@b.test", name: "Vardenė Pavardenė" }],
     params: {
@@ -82,16 +90,19 @@ test("sends the buyer what the template shows", async () => {
 })
 
 test("tells when the order is paid", async () => {
-  await sendShopOrderEmail({ ...order, payment: { paidAt: "2027-01-02" } })
-  expect(getSent().params.paid).toBe("yes")
+  await sendShopOrderEmails({
+    ...order,
+    payment: { method: "everypay", paidAt: "2027-01-02" },
+  })
+  expect(getToBuyer().params.paid).toBe("yes")
 })
 
 test("links to the shop when the product is gone", async () => {
-  await sendShopOrderEmail({
+  await sendShopOrderEmails({
     ...order,
     items: [{ ...order.items[0], product: 9, info: [] }],
   })
-  expect(getSent().params.products[0]).toMatchObject({
+  expect(getToBuyer().params.products[0]).toMatchObject({
     title: "Vardo kortelė",
     url: "https://a.test/parduotuve/",
     image: "https://a.test/images/logo.png",
@@ -99,15 +110,47 @@ test("links to the shop when the product is gone", async () => {
   })
 })
 
-test("gives an order the same key each time, for Brevo to send it once", async () => {
-  await sendShopOrderEmail(order)
-  await sendShopOrderEmail(order)
-  await sendShopOrderEmail({ ...order, id: 3001 })
+test("tells us about the order", async () => {
+  await sendShopOrderEmails(order)
 
-  const keys = [0, 1, 2].map((call) => getSent(call).headers.idempotencyKey)
-  expect(keys[0]).toMatch(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/)
-  expect(keys[1]).toBe(keys[0])
-  expect(keys[2]).not.toBe(keys[0])
+  const { to, subject, textContent } = getNotice()
+  expect(to).toEqual([
+    { email: "info@underpress.lt" },
+    { email: "dev@underpress.lt" },
+  ])
+  expect(subject).toBe("Naujas UnderPress užsakymas: #3000")
+  expect(textContent.replaceAll("\u00a0", " "))
+    .toBe(`Pirkėjas: Vardenė Pavardenė
+El. paštas: a@b.test
+Telefono nr.: +37060000000
+Pristatymas: LP EXPRESS paštomatu (Maxima – Taikos pr. 1), 4.00 €
+Apmokėjimas: Bankiniu pavedimu
+Suma: 20.50 €
+
+Peržiūrėti užsakymą: https://a.test/admin/collections/shop-orders/3000`)
+})
+
+test("gives an email the same key each time, for Brevo to send it once", async () => {
+  await sendShopOrderEmails(order)
+  await sendShopOrderEmails(order)
+  await sendShopOrderEmails({ ...order, id: 3001 })
+
+  const keys = getAllSent().map(({ headers }) => headers.idempotencyKey)
+  expect(keys).toHaveLength(6)
+  expect(new Set(keys).size).toBe(4)
+  for (const key of keys)
+    expect(key).toMatch(/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/)
+})
+
+test("tells us even when the buyer’s email fails", async () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => {})
+  fetch.mockImplementation(async (_, { body }) =>
+    Response.json({}, { status: JSON.parse(body).templateId ? 400 : 201 })
+  )
+
+  await sendShopOrderEmails(order)
+  expect(getNotice()).toBeTruthy()
+  expect(error).toHaveBeenCalledTimes(1)
 })
 
 test("doesn’t throw when it fails, nor log the buyer’s data", async () => {
@@ -119,7 +162,7 @@ test("doesn’t throw when it fails, nor log the buyer’s data", async () => {
     )
   )
 
-  await sendShopOrderEmail(order)
+  await sendShopOrderEmails(order)
   expect(error.mock.calls.flat().join(" ")).toContain("invalid_parameter")
   expect(error.mock.calls.flat().join(" ")).not.toContain("a@b.test")
 })

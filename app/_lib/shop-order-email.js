@@ -1,7 +1,10 @@
 import "server-only"
 import { createHash } from "node:crypto"
 
+import { configEmail, configEmailDev, configName } from "@/lib/config.mjs"
+import { formatPrice } from "./format-price.js"
 import { getShopProducts, SHOP_PATH } from "./shop.js"
+import { shopPayments } from "./shop-payments.js"
 import { getShopShippingLabel } from "./shop-shipping.js"
 import { getUrl } from "./url.js"
 
@@ -10,10 +13,8 @@ const TEMPLATE_ID = 1
 const IMAGE_WIDTH = 320
 
 // Brevo takes only UUIDs, and refuses one it has got in the last 30 minutes
-function getIdempotencyKey(orderId) {
-  const hash = createHash("sha256")
-    .update(`shop-order-${orderId}`)
-    .digest("hex")
+function getIdempotencyKey(key) {
+  const hash = createHash("sha256").update(key).digest("hex")
   return hash.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/, "$1-$2-$3-$4-$5")
 }
 
@@ -56,30 +57,75 @@ function getParams(order, products) {
   }
 }
 
-// never throws: the order is there whether the buyer gets the email or not
-export async function sendShopOrderEmail(order) {
-  try {
-    const { firstName, lastName, email } = order.buyer
+const getBuyerName = ({ firstName, lastName }) => `${firstName} ${lastName}`
 
-    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        "api-key": process.env.BREVO_API_KEY,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        templateId: TEMPLATE_ID,
-        to: [{ email, name: `${firstName} ${lastName}` }],
-        params: getParams(order, await getShopProducts()),
-        headers: { idempotencyKey: getIdempotencyKey(order.id) },
-      }),
-    })
-    if (response.ok) return
+// `key`: the same one for the same email
+async function send(key, email) {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": process.env.BREVO_API_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      ...email,
+      headers: { idempotencyKey: getIdempotencyKey(key) },
+    }),
+  })
+  if (response.ok) return
 
-    // only the code: the message may have the buyer's address in it
-    const { code } = await response.json().catch(() => ({}))
-    throw new Error(`Brevo: ${response.status} ${code}`)
-  } catch (error) {
-    console.error(`Order ${order.id}, email:`, error.message)
-  }
+  // only the code: the message may have the buyer's address in it
+  const { code } = await response.json().catch(() => ({}))
+  throw new Error(`Brevo: ${response.status} ${code}`)
+}
+
+async function sendToBuyer(order) {
+  await send(`shop-order-${order.id}`, {
+    templateId: TEMPLATE_ID,
+    to: [{ email: order.buyer.email, name: getBuyerName(order.buyer) }],
+    params: getParams(order, await getShopProducts()),
+  })
+}
+
+function getNoticeText({ id, buyer, shipping, payment, total }) {
+  const address = shipping.address ? ` (${shipping.address})` : ""
+  const { label } = shopPayments.find(({ value }) => value === payment.method)
+
+  return [
+    `Pirkėjas: ${getBuyerName(buyer)}`,
+    `El. paštas: ${buyer.email}`,
+    `Telefono nr.: ${buyer.phone}`,
+    `Pristatymas: ${getShopShippingLabel(shipping.method)}${address}, ${formatPrice(shipping.price)}`,
+    `Apmokėjimas: ${label}`,
+    `Suma: ${formatPrice(total)}`,
+    "",
+    // without the slash `getUrl` adds: the admin's addresses have none
+    `Peržiūrėti užsakymą: ${process.env.NEXT_PUBLIC_ORIGIN}/admin/collections/shop-orders/${id}`,
+  ].join("\n")
+}
+
+async function sendNotice(order) {
+  await send(`shop-order-${order.id}-notice`, {
+    sender: { email: configEmail, name: configName },
+    to: [{ email: configEmail }, { email: configEmailDev }],
+    subject: `Naujas ${configName} užsakymas: #${order.id}`,
+    textContent: getNoticeText(order),
+  })
+}
+
+// to the buyer, and a notice to us. Never throws: the order is there whether
+// they're sent or not, and one failing doesn't stop the other
+export async function sendShopOrderEmails(order) {
+  const results = await Promise.allSettled([
+    sendToBuyer(order),
+    sendNotice(order),
+  ])
+
+  results.forEach(({ reason }, i) => {
+    if (reason)
+      console.error(
+        `Order ${order.id}, ${i ? "notice" : "buyer’s email"}:`,
+        reason.message
+      )
+  })
 }
