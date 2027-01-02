@@ -1,8 +1,7 @@
 import striptags from "striptags"
 
+import { configName } from "@/lib/config.mjs"
 import { getUrlPath } from "./url.js"
-
-export const META_SITE_NAME = "UnderPress"
 
 const DESCRIPTION_LENGTH = 240
 
@@ -26,7 +25,7 @@ export function getMeta({ title, description, path, image, noIndex }) {
     alternates: { canonical: getUrlPath(path) },
     robots: noIndex ? { index: false } : undefined,
     openGraph: {
-      siteName: META_SITE_NAME,
+      siteName: configName,
       title,
       description: shortDescription,
       url: getUrlPath(path),

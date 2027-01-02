@@ -1,9 +1,9 @@
 import Document from "@/app/_components/document"
-import { META_SITE_NAME } from "@/app/_lib/meta"
+import { configName } from "@/lib/config.mjs"
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_ORIGIN),
-  title: { template: `%s — ${META_SITE_NAME}`, default: META_SITE_NAME },
+  title: { template: `%s — ${configName}`, default: configName },
   icons: { icon: "/images/icon.png", apple: "/images/icon.png" },
 }
 

@@ -1,8 +1,10 @@
+import { configName } from "@/lib/config.mjs"
+
 export default function manifest() {
   return {
     lang: "lt",
-    name: "UnderPress",
-    short_name: "UnderPress",
+    name: configName,
+    short_name: configName,
     description: "Šventinė spauda, grafinis dizainas, spaustuvė Klaipėdoje.",
     start_url: "/",
     display: "standalone",

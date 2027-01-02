@@ -8,15 +8,16 @@ import { getContentsServices } from "@/app/_lib/contents"
 import { getInstagramVideos } from "@/app/_lib/instagram"
 import { getMeta } from "@/app/_lib/meta"
 import { getSchemaOrgBusiness } from "@/app/_lib/schema-org"
+import { configName } from "@/lib/config.mjs"
 import style from "./page.module.css"
 
 export const metadata = {
   ...getMeta({
-    title: "UnderPress – šventinė spauda",
+    title: `${configName} – šventinė spauda`,
     description: "Šventinė spauda, grafinis dizainas, spaustuvė Klaipėdoje.",
     path: "/",
   }),
-  title: { absolute: "UnderPress – šventinė spauda" },
+  title: { absolute: `${configName} – šventinė spauda` },
 }
 
 export default async function HomePage() {

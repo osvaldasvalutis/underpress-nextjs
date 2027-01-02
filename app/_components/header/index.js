@@ -6,6 +6,7 @@ import clsx from "clsx"
 
 import Link from "@/app/_components/link"
 import Social from "@/app/_components/social"
+import { configName } from "@/lib/config.mjs"
 import DotsSvg from "@/icons/dots.svg"
 import LogoSvg from "@/icons/logo.svg"
 import TildeSvg from "@/icons/tilde.svg"
@@ -34,7 +35,7 @@ export default function Header({ color = "dark", activePath }) {
     >
       <nav className={style.inner} aria-label="Pagrindinis meniu">
         <div className={style.logo}>
-          <Link href="/" title="UnderPress">
+          <Link href="/" title={configName}>
             <LogoSvg aria-hidden="true" />
           </Link>
         </div>

@@ -7,7 +7,7 @@ import PageHeader from "@/app/_components/page-header"
 import ShopProductForm from "@/app/_components/shop-product-form"
 import RichText from "@/app/_components/rich-text"
 import ShopLayout from "@/app/_components/shop-layout"
-import { META_SITE_NAME } from "@/app/_lib/meta"
+import { configName } from "@/lib/config.mjs"
 import { SHOP_PATH } from "@/app/_lib/shop"
 import { getSchemaOrgBreadcrumbs } from "@/app/_lib/schema-org"
 import { shopShippingOversizedNote } from "@/app/_lib/shop-shipping"
@@ -40,7 +40,7 @@ export default function Product({ product, categories }) {
           description: product.description.replace(/<[^>]+>/g, "").trim(),
           mpn: id,
           image: images.map(({ files }) => files.at(-1).url),
-          brand: { "@type": "Brand", name: META_SITE_NAME },
+          brand: { "@type": "Brand", name: configName },
           offers: {
             "@type": "Offer",
             availability: "https://schema.org/InStock",

@@ -5,14 +5,23 @@ import Link from "@/app/_components/link"
 import PageHeader from "@/app/_components/page-header"
 import { getMeta } from "@/app/_lib/meta"
 import { getSchemaOrgBusiness } from "@/app/_lib/schema-org"
+import {
+  configAddressCity,
+  configAddressCountryCode,
+  configAddressPostal,
+  configAddressStreet,
+  configEmail,
+} from "@/lib/config.mjs"
 import EnvelopeSvg from "@/icons/envelope.svg"
 import LocationSvg from "@/icons/location.svg"
 import SealSvg from "@/icons/seal.svg"
 import style from "./page.module.css"
 
+const ADDRESS = `${configAddressStreet}, ${configAddressCity} ${configAddressCountryCode}-${configAddressPostal}`
+
 export const metadata = getMeta({
   title: "Kontaktai",
-  description: "Pilies g. 14, Klaipėda LT-91234. info@underpress.lt",
+  description: `${ADDRESS}. ${configEmail}`,
   path: "/kontaktai",
 })
 
@@ -35,9 +44,7 @@ export default function ContactPage() {
                 </dt>
 
                 <dd>
-                  <Link href="mailto:info@underpress.lt">
-                    info@underpress.lt
-                  </Link>
+                  <Link href={`mailto:${configEmail}`}>{configEmail}</Link>
                 </dd>
 
                 <dt title="Adresas">
@@ -46,7 +53,7 @@ export default function ContactPage() {
                   <span>Adresas</span>
                 </dt>
 
-                <dd>Pilies g. 14, Klaipėda LT-91234</dd>
+                <dd>{ADDRESS}</dd>
 
                 <dt title="Mokesčių mokėtojas">
                   <SealSvg aria-hidden="true" />

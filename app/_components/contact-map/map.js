@@ -4,15 +4,15 @@ import { setWorkerUrl } from "maplibre-gl"
 import MapLibre, { Marker, NavigationControl } from "react-map-gl/maplibre"
 import "maplibre-gl/dist/maplibre-gl.css"
 
-import { businessLocation } from "@/app/_lib/business-location"
 import TildeSvg from "@/icons/tilde.svg"
 import customMedia from "@/postcss/css.custom-media"
+import { configLocation } from "@/lib/config.mjs"
 import style from "./map.module.css"
 
 // `scripts/sync-maplibre-worker.mjs` puts it there
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs")
 
-const { lng, lat } = businessLocation
+const { lng, lat } = configLocation
 
 // from under the box with the contacts
 function moveAside({ target: map }) {

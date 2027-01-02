@@ -1,4 +1,12 @@
-import { businessLocation } from "./business-location.js"
+import {
+  configAddressCity,
+  configAddressCountryCode,
+  configAddressPostal,
+  configAddressRegion,
+  configAddressStreet,
+  configLocation,
+  configName,
+} from "@/lib/config.mjs"
 import { getUrl } from "./url.js"
 
 // `items`: `[{ title, path }]`, the last one is the page itself
@@ -18,22 +26,21 @@ export const getSchemaOrgBusiness = (path) => ({
   "@type": "LocalBusiness",
   "@id": getUrl(path),
   url: getUrl("/"),
-  name: "UnderPress – šventinė spauda",
+  name: `${configName} – šventinė spauda`,
   description: "Šventinė spauda",
-  telephone: "+37062657445",
   priceRange: "Premium",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Pilies g. 14",
-    addressLocality: "Klaipėda",
-    addressRegion: "Klaipėdos apskritis",
-    postalCode: "91234",
-    addressCountry: "LT",
+    streetAddress: configAddressStreet,
+    addressLocality: configAddressCity,
+    addressRegion: configAddressRegion,
+    postalCode: configAddressPostal,
+    addressCountry: configAddressCountryCode,
   },
   geo: {
     "@type": "GeoCoordinates",
-    longitude: businessLocation.lng,
-    latitude: businessLocation.lat,
+    longitude: configLocation.lng,
+    latitude: configLocation.lat,
   },
   openingHoursSpecification: [
     {

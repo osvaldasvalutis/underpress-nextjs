@@ -13,6 +13,7 @@ import shopImages from "./collections/shop-images.js"
 import shopOrders from "./collections/shop-orders.js"
 import shopProducts from "./collections/shop-products.js"
 import users from "./collections/users.js"
+import { configName } from "./lib/config.mjs"
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
 
@@ -32,7 +33,7 @@ export default buildConfig({
       baseDir: ROOT,
       importMapFile: path.resolve(ROOT, "app/(payload)/admin/import-map.js"),
     },
-    meta: { titleSuffix: " — UnderPress" },
+    meta: { titleSuffix: ` — ${configName}` },
   },
   collections: [
     shopProducts,

@@ -20,6 +20,7 @@ import {
   shopShippingBusStations,
   shopShippingOversizedNote,
 } from "@/app/_lib/shop-shipping"
+import { configAddressStreet } from "@/lib/config.mjs"
 import style from "./index.module.css"
 
 const REQUIRED = "Privalomas laukas"
@@ -323,8 +324,8 @@ export default function ShopCheckout({ terminals }) {
 
         {shipping === "pickup" && (
           <p className={style.note}>
-            Atsiimti galėsite Pilies g. 14, Klaipėdos senamiestyje, iš anksto
-            sutartu laiku.
+            Atsiimti galėsite {configAddressStreet}, Klaipėdos senamiestyje, iš
+            anksto sutartu laiku.
           </p>
         )}
 

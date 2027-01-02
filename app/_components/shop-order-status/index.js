@@ -7,6 +7,7 @@ import Link from "@/app/_components/link"
 import PageHeader from "@/app/_components/page-header"
 import RichText from "@/app/_components/rich-text"
 import { emptyShopCart } from "@/app/_lib/shop-cart"
+import { configEmail, configName } from "@/lib/config.mjs"
 import style from "./index.module.css"
 
 const TITLES = {
@@ -95,7 +96,7 @@ export default function ShopOrderStatus() {
             ) : (
               <p>
                 Iškilo nesklandumų? Praneškite mums el. paštu{" "}
-                <Link href="mailto:info@underpress.lt">info@underpress.lt</Link>
+                <Link href={`mailto:${configEmail}`}>{configEmail}</Link>
               </p>
             )}
 
@@ -123,7 +124,9 @@ export default function ShopOrderStatus() {
                 Sąskaitos nr.: <strong>LT527300010136556399</strong>, Swedbank
                 <br />
                 Mokėjimo paskirtis:{" "}
-                <strong>UnderPress {params.get("orderId")}</strong>
+                <strong>
+                  {configName} {params.get("orderId")}
+                </strong>
                 <br />
                 Suma: <strong>{params.get("total")} EUR</strong>
               </p>
