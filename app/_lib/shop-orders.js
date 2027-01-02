@@ -1,5 +1,8 @@
+import { after } from "next/server"
+
 import { patternEmail, patternPhone } from "./patterns.js"
 import { getPayloadInstance } from "./payload.js"
+import { sendShopOrderEmail } from "./shop-order-email.js"
 import { shopPayments } from "./shop-payments.js"
 import { getPostLtTerminals } from "./post-lt.js"
 import { getShopProducts } from "./shop.js"
@@ -165,7 +168,7 @@ export async function createShopOrder(input) {
 
   const payload = await getPayloadInstance()
 
-  return payload.create({
+  const order = await payload.create({
     collection: "shop-orders",
     overrideAccess: true,
     depth: 0,
@@ -179,6 +182,11 @@ export async function createShopOrder(input) {
       total: cents / 100,
     },
   })
+
+  // the other payments' buyers get it once they've paid
+  if (payment.method === "bank") after(() => sendShopOrderEmail(order))
+
+  return order
 }
 
 // takes what `fetchEverypayPayment` returned. EveryPay repeats its notice and the
@@ -201,9 +209,10 @@ export async function markShopOrderPaid({
   if (amount && toCents(amount) !== toCents(order.total))
     throw new Error(`Order ${id}: paid another amount`)
 
-  await payload.update({
+  const paidOrder = await payload.update({
     collection: "shop-orders",
     id,
+    depth: 0,
     overrideAccess: true,
     data: {
       status: "processing",
@@ -214,4 +223,6 @@ export async function markShopOrderPaid({
       },
     },
   })
+
+  after(() => sendShopOrderEmail(paidOrder))
 }

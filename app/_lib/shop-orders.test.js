@@ -8,6 +8,10 @@ const payload = vi.hoisted(() => ({
   findByID: vi.fn(),
 }))
 
+const sendShopOrderEmail = vi.hoisted(() => vi.fn())
+vi.mock("next/server", () => ({ after: (callback) => callback() }))
+vi.mock("@/app/_lib/shop-order-email", () => ({ sendShopOrderEmail }))
+
 vi.mock("@/app/_lib/payload", () => ({ getPayloadInstance: () => payload }))
 vi.mock("@/app/_lib/shop", () => ({
   getShopProducts: async () => [
@@ -99,11 +103,16 @@ test("creates an order with the database’s titles and prices", async () => {
     shipping: { price: 4, city: "Klaipėda" },
     total: 20.5,
   })
+  // not until it's paid
+  expect(sendShopOrderEmail).not.toHaveBeenCalled()
 })
 
 test("waits for the transfer when paying by bank", async () => {
   await createShopOrder({ ...input, payment: { method: "bank" } })
   expect(getCreated().status).toBe("awaiting-transfer")
+  expect(sendShopOrderEmail).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ id: 3000, total: 20.5 })
+  )
 })
 
 test("gives the current prices when the cart’s are outdated", async () => {
@@ -165,24 +174,29 @@ test.each([
 
 const paid = { orderId: 3000, amount: 20.5, transactionId: "t" }
 
-test("marks an order paid", async () => {
+test("marks an order paid and emails the buyer", async () => {
+  const paidOrder = { id: 3000, payment: { paidAt: "x" } }
   payload.findByID.mockResolvedValue({ total: 20.5, payment: {} })
+  payload.update.mockResolvedValue(paidOrder)
   await markShopOrderPaid(paid)
 
   expect(payload.update.mock.calls[0][0]).toMatchObject({
     id: 3000,
     data: { status: "processing", payment: { transactionId: "t" } },
   })
+  expect(sendShopOrderEmail).toHaveBeenCalledExactlyOnceWith(paidOrder)
 })
 
 test("does nothing when EveryPay repeats itself", async () => {
   payload.findByID.mockResolvedValue({ total: 20.5, payment: { paidAt: "x" } })
   await markShopOrderPaid(paid)
   expect(payload.update).not.toHaveBeenCalled()
+  expect(sendShopOrderEmail).not.toHaveBeenCalled()
 })
 
 test("refuses a payment of another amount", async () => {
   payload.findByID.mockResolvedValue({ total: 99, payment: {} })
   await expect(markShopOrderPaid(paid)).rejects.toThrow("another amount")
   expect(payload.update).not.toHaveBeenCalled()
+  expect(sendShopOrderEmail).not.toHaveBeenCalled()
 })

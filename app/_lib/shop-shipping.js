@@ -11,6 +11,9 @@ export function getShopShippingMethods(hasOversized) {
   )
 }
 
+export const getShopShippingLabel = (method) =>
+  shippingMethods.find(({ value }) => value === method)?.label
+
 export const shopShippingBusStations = Object.entries({
   vilnius: "Vilniaus autobusų stotis (Sodų g. 22)",
   kaunas: "Kauno autobusų stotis (Vytauto pr. 24)",

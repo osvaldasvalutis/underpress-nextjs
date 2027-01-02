@@ -9,7 +9,7 @@ UnderPress: a Next.js (App Router) site and shop in one language, Lithuanian (no
 - Orders contain customers' personal data: never log it, print it, commit it, or put it in a URL.
 - A change to a collection's fields needs a migration (`yarn migrate:create`, then commit `migrations/`).
 - **Left before the launch.** Remind the user about these, dropping each once it's done:
-  1. Emails: nothing is sent yet (order confirmations and the like, which WordPress used to send), so neither the owner nor the customer hears about a new order. Best done next.
+  1. Emails: the buyer gets one (`app/_lib/shop-order-email.js`, its text is template 1 in Brevo), but the owner isn't told about a new order yet.
   2. Site address: change `NEXT_PUBLIC_ORIGIN` in Vercel to `https://www.underpress.lt`, connect the domain and redeploy.
   3. Search engines: remove the block, as described in the TODO of `README.md`.
   4. Cloudflare R2: uploaded files are still in Neon's storage. Create the bucket and its public address, copy the files over, then change `S3_*` and `NEXT_PUBLIC_MEDIA_ORIGIN` in Vercel and `.env.local`, and redeploy.
