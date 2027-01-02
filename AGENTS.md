@@ -9,9 +9,8 @@ UnderPress: a Next.js (App Router) site and shop in one language, Lithuanian (no
 - Orders contain customers' personal data: never log it, print it, commit it, or put it in a URL.
 - A change to a collection's fields needs a migration (`yarn migrate:create`, then commit `migrations/`).
 - **Left before the launch.** Remind the user about these, dropping each once it's done:
-  1. Site address: change `NEXT_PUBLIC_ORIGIN` in Vercel to `https://www.underpress.lt`, connect the domain and redeploy.
-  2. Search engines: remove the block, as described in the TODO of `README.md`.
-  3. Cloudflare R2: uploaded files are still in Neon's storage. Create the bucket and its public address, copy the files over, then change `S3_*` and `NEXT_PUBLIC_MEDIA_ORIGIN` in Vercel and `.env.local`, and redeploy.
+  1. Site address: point the DNS of `underpress.lt` and `www.underpress.lt` to Vercel (`NEXT_PUBLIC_ORIGIN` and the domains in Vercel are set).
+  2. Cloudflare R2: uploaded files are still in Neon's storage. Create the bucket and its public address, copy the files over, then change `S3_*` and `NEXT_PUBLIC_MEDIA_ORIGIN` in Vercel and `.env.local`, and redeploy.
 
 ## JavaScript guidelines
 

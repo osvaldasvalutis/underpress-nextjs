@@ -39,16 +39,6 @@ const nextConfig = {
       },
     },
   },
-  // keeps the site out of search engines until it's launched: see TODO in
-  // `README.md`. `robots.js` has to let them in, or they'd never see this
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      },
-    ]
-  },
   async redirects() {
     return [
       {
